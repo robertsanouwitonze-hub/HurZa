@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ikiganiro na HurZa | HurZa</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/employee.css">
+    <link rel="stylesheet" href="../css/survey.css">
+</head>
+
+<body class="survey-page">
+
+    <!-- HEADER -->
+    <header class="site-header survey-header">
+
+        <a href="../index.html" class="brand">
+            <span class="brand-mark">H</span>
+            <span>HurZa</span>
+        </a>
+
+        <a href="index.html" class="survey-exit">
+            ← Subira inyuma
+        </a>
+
+    </header>
+
+
+    <main class="survey-main">
+
+        <!-- INTRODUCTION -->
+        <section class="survey-intro" id="intro">
+
+            <div class="intro-robot">
+                <div class="intro-robot-face">
+                    <div class="intro-eyes">
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="intro-mouth"></div>
+                </div>
+            </div>
+
+            <span class="survey-eyebrow">IKIGANIRO NA HURZA</span>
+
+            <h1>
+                Reka tumenyane!
+            </h1>
+
+            <p>
+                Ndi HurZa. Nzajya nkubaza ibibazo byoroshye,
+                umpe ibisubizo kugira ngo ngufashe kubona akazi
+                kajyanye n'ubushobozi bwawe.
+            </p>
+
+            <div class="intro-benefits">
+                <span>🎙️ Ushobora kuvuga</span>
+                <span>⌨️ Ushobora kwandika</span>
+                <span>✓ Ushobora gukosora ibisubizo</span>
+            </div>
+
+            <button class="survey-primary-button" id="startSurvey">
+                Reka dutangire <span>→</span>
+            </button>
+
+            <p class="privacy-note">
+                Amakuru yawe azakoreshwa mu kugufasha gushaka akazi.
+                Ntuzasabwa gutanga amakuru y'ibanga.
+            </p>
+
+        </section>
+
+
+        <!-- INTERVIEW -->
+        <section class="interview-section hidden" id="interview">
+
+            <!-- PROGRESS -->
+            <div class="progress-area">
+
+                <div class="progress-info">
+                    <span>Urugendo rwawe</span>
+                    <span id="progressText">Ikibazo 1 kuri 8</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ROBOT -->
+            <div class="interview-robot-area">
+
+                <div class="small-robot" id="robot">
+
+                    <div class="small-robot-antenna"></div>
+
+                    <div class="small-robot-head">
+
+                        <div class="small-robot-eyes">
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="small-robot-mouth"></div>
+
+                    </div>
+
+                    <div class="small-robot-body">
+                        H
+                    </div>
+
+                </div>
+
+                <div class="robot-status-message" id="robotStatus">
+                    <span class="status-dot"></span>
+                    Ndi hano kugira ngo ngufashe.
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION CARD -->
+            <div class="question-card">
+
+                <span class="question-category" id="questionCategory">
+                    AMAKURU YAWE
+                </span>
+
+                <h2 id="questionTitle">
+                    Witwa nde?
+                </h2>
+
+                <p id="questionDescription">
+                    Tubwire amazina yawe.
+                </p>
+
+
+                <!-- ANSWER INPUT -->
+                <div class="answer-area" id="answerArea">
+
+                    <input
+                        type="text"
+                        id="answerInput"
+                        placeholder="Andika igisubizo cyawe..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        class="microphone-button"
+                        id="microphoneButton"
+                        title="Koresha ijwi"
+                        aria-label="Koresha ijwi"
+                    >
+                        🎙️
+                    </button>
+
+                </div>
+
+                <p class="voice-feedback" id="voiceFeedback" aria-live="polite">
+                    Ushobora kwandika igisubizo cyawe.
+                </p>
+
+
+                <!-- OPTIONS -->
+                <div class="answer-options hidden" id="answerOptions"></div>
+
+
+                <!-- CONFIRMATION -->
+                <div class="confirmation-area hidden" id="confirmationArea">
+
+                    <span class="confirmation-icon">✓</span>
+
+                    <div>
+                        <strong>Ese igisubizo ni cyo?</strong>
+                        <p id="confirmedAnswer"></p>
+                    </div>
+
+                    <button id="editAnswer" type="button">
+                        Hindura
+                    </button>
+
+                </div>
+
+
+                <!-- CONTROLS -->
+                <div class="question-controls">
+
+                    <button
+                        type="button"
+                        class="back-button"
+                        id="backButton"
+                    >
+                        ← Subira inyuma
+                    </button>
+
+                    <button
+                        type="button"
+                        class="next-button"
+                        id="nextButton"
+                    >
+                        Emeza kandi ukomeze →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLETION -->
+        <section class="completion-section hidden" id="completion">
+
+            <div class="completion-icon">🎉</div>
+
+            <span class="survey-eyebrow">URAKOZE!</span>
+
+            <h1>
+                Warangije ikiganiro!
+            </h1>
+
+            <p>
+                Urakoze kuduha amakuru yawe.
+                Tuzayakoresha mu kugufasha kubona amahirwe
+                ajyanye n'ubushobozi bwawe.
+            </p>
+
+            <div class="completion-summary" id="completionSummary"></div>
+
+            <p class="save-notice" id="saveNotice">
+                Ibisubizo byawe biri muri iyi porogaramu gusa.
+                Ntibirabikwa kuri seriveri.
+            </p>
+
+            <button class="survey-primary-button" id="downloadAnswers">
+                Bika kopi y'ibisubizo <span>↓</span>
+            </button>
+
+            <a href="index.html" class="completion-back">
+                Subira ku rubuga rw'abashaka akazi
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="survey-footer">
+        <span>HurZa © 2026</span>
+        <span>Yubakiwe u Rwanda 🇷🇼</span>
+    </footer>
+
+
+    <script src="../js/employee-survey.js"></script>
+
+</body>
+</html>
