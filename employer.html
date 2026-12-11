@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaka Umukozi | HurZa</title>
+
+  <style>
+    :root {
+      --red: #d93636;
+      --dark: #202020;
+      --muted: #777;
+      --background: #f7f7f5;
+      --white: #fff;
+      --border: #e8e8e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    header {
+      height: 75px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+    }
+
+    .brand {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--red);
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--dark);
+    }
+
+    .header-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    main {
+      width: min(760px, 92%);
+      margin: 45px auto;
+    }
+
+    .top-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .top-heading small {
+      color: var(--red);
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .top-heading h1 {
+      font-size: clamp(27px, 5vw, 38px);
+      margin: 12px 0;
+    }
+
+    .top-heading p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .progress-area {
+      margin: 25px 0;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #e7e7e7;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      border-radius: 20px;
+      transition: width .4s ease;
+    }
+
+    .conversation-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.045);
+    }
+
+    .robot-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .robot {
+      width: 105px;
+      height: 105px;
+      flex-shrink: 0;
+      border-radius: 28px;
+      background: #fff0f0;
+      display: grid;
+      place-items: center;
+      font-size: 59px;
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .robot.listening {
+      animation: listen .7s ease-in-out infinite alternate;
+      background: #eaf3ff;
+    }
+
+    .robot.thinking {
+      animation: think .7s ease-in-out infinite alternate;
+      background: #fff4dd;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes listen {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    @keyframes think {
+      from { transform: rotate(-5deg); }
+      to { transform: rotate(5deg); }
+    }
+
+    .robot-info strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .robot-info span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .speech-bubble {
+      padding: 23px;
+      background: #f8f8f7;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+
+    .speech-bubble small {
+      display: block;
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .speech-bubble h2 {
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .answer-label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 11px;
+      outline: none;
+      font-size: 16px;
+      background: white;
+    }
+
+    .answer-input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(217,54,54,.09);
+    }
+
+    .voice-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .voice-button {
+      background: #f1f1ef;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: bold;
+    }
+
+    .voice-button:hover {
+      background: #e9e9e7;
+    }
+
+    .voice-button.recording {
+      background: #eaf3ff;
+      border-color: #8bb7ed;
+    }
+
+    .status {
+      min-height: 22px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .primary-button, .secondary-button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .primary-button {
+      background: var(--red);
+      color: white;
+      flex: 1;
+    }
+
+    .primary-button:hover {
+      background: #bd2929;
+    }
+
+    .secondary-button {
+      background: #f0f0ee;
+      color: var(--dark);
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .confirmation {
+      display: none;
+      padding: 17px;
+      background: #f0f8f1;
+      border: 1px solid #cce6d0;
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+
+    .confirmation p {
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .confirmation-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirmation-buttons button {
+      flex: 1;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .review-item {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .review-item small {
+      display: block;
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .review-item p {
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 550px) {
+      header {
+        padding: 0 5%;
+      }
+
+      main {
+        margin: 25px auto;
+      }
+
+      .conversation-card {
+        padding: 20px;
+      }
+
+      .robot {
+        width: 78px;
+        height: 78px;
+        font-size: 45px;
+        border-radius: 20px;
+      }
+
+      .speech-bubble h2 {
+        font-size: 19px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .secondary-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">Hur<span>Za</span>.</a>
+  <span class="header-label">Urugendo rw'umukoresha</span>
+</header>
+
+<main>
+
+  <div class="top-heading">
+    <small>HurZa · Gushaka umukozi</small>
+    <h1>Reka tugufashe kubona umukozi.</h1>
+    <p>Subiza ibibazo bya HurZa Robot. Tuzagenda tubaza kimwekimwe.</p>
+  </div>
+
+  <div class="progress-area">
+    <div class="progress-info">
+      <span id="progressText">Tugiye gutangira</span>
+      <span id="progressNumber">0 / 8</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <section class="conversation-card">
+
+    <div class="robot-area">
+      <div class="robot" id="robot">🤖</div>
+      <div class="robot-info">
+        <strong>HurZa Robot</strong>
+        <span id="robotStatus">Ndi hano kugira ngo ngufashe.</span>
+      </div>
+    </div>
+
+    <div id="welcomeScreen">
+      <div class="speech-bubble">
+        <small>HURZA ROBOT ARAVUGA</small>
+        <h2>Muraho neza! Murakaza kuri HurZa. Ndaza kukubaza ibibazo bike kugira ngo tugufashe kubona umukozi ukeneye.</h2>
+      </div>
+
+      <button class="primary-button" id="startButton">
+        Tangira <span>→</span>
+      </button>
+    </div>
+
+    <div id="questionScreen" class="hidden">
+
+      <div class="speech-bubble">
+        <small id="questionNumber">IKIBAZO CYA 1</small>
+        <h2 id="questionText"></h2>
+      </div>
+
+      <label class="answer-label" for="answerInput">
+        Andika igisubizo cyawe hano
+      </label>
+
+      <input
+        type="text"
+        class="answer-input"
+        id="answerInput"
+        placeholder="Andika igisubizo..."
+        autocomplete="off"
+      >
+
+      <div class="voice-tools">
+        <button class="voice-button" id="speakButton">
+          🔊 Ongera wumve
+        </button>
+
+        <button class="voice-button" id="micButton">
+          🎤 Vuga igisubizo
+        </button>
+      </div>
+
+      <p class="status" id="voiceStatus" aria-live="polite">
+        Ushobora kuvuga cyangwa kwandika igisubizo cyawe.
+      </p>
+
+      <div class="confirmation" id="confirmation">
+        <p><strong>Ese iki ni cyo wasubije?</strong></p>
+        <p id="confirmedAnswer"></p>
+
+        <div class="confirmation-buttons">
+          <button class="secondary-button" id="editButton">
+            Ongeramo / Kosora
+          </button>
+          <button class="primary-button" id="confirmButton">
+            Yego, komeza
+          </button>
+        </div>
+      </div>
+
+      <div class="actions" id="questionActions">
+        <button class="secondary-button" id="backButton" disabled>
+          ← Subira inyuma
+        </button>
+
+        <button class="primary-button" id="nextButton">
+          Emeza igisubizo →
+        </button>
+      </div>
+
+    </div>
+
+    <div id="reviewScreen" class="hidden">
+      <div class="speech-bubble">
+        <small>BYOSE BIRARANGIYE!</small>
+        <h2>Urakoze! Dore amakuru waduhaye. Reba niba ari yo.</h2>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+
+      <div class="actions">
+        <button class="secondary-button" id="restartButton">
+          Tangira bundi bushya
+        </button>
+        <button class="primary-button" id="finishButton">
+          Emeza amakuru
+        </button>
+      </div>
+
+      <p class="status" id="finishStatus"></p>
+    </div>
+
+  </section>
+
+  <p class="footer-note">
+    Amakuru yawe agomba gukoreshwa mu buryo bwizewe.
+    Iyi ni prototype; amakuru ntaroherezwa kuri server.
+  </p>
+
+</main>
+
+<script>
+  // HurZa employer questions
+  const questions = [
+    {
+      question: "Tubanze tumenye izina ryawe. Witwa nde?",
+      label: "Izina ry'umukoresha"
+    },
+    {
+      question: "Ese ushaka umukozi nk'umuntu ku giti cyawe cyangwa uhagarariye ikigo?",
+      label: "Ubwoko bw'umukoresha"
+    },
+    {
+      question: "Ni uwuhe mukozi ushaka? Urugero: umushoferi, umurimyi, umutekinisiye cyangwa umukozi wo mu rugo.",
+      label: "Ubwoko bw'akazi"
+    },
+    {
+      question: "Ni akahe kazi uwo mukozi azajya akora? Sobanura ibyo azajya ashinzwe.",
+      label: "Inshingano z'akazi"
+    },
+    {
+      question: "Akazi kazakorerwa he? Tubwire akarere n'umurenge.",
+      label: "Aho akazi kazakorerwa"
+    },
+    {
+      question: "Uwo mukozi uzamuhemba angahe? Sobanura amafaranga n'igihe azajya ahembwa.",
+      label: "Umushahara n'uburyo bwo kwishyura"
+    },
+    {
+      question: "Ukeneye umukozi ryari kandi azakora igihe kingana iki?",
+      label: "Igihe cy'akazi"
+    },
+    {
+      question: "Ni iyihe nimero ya telefoni twaguhamagaraho?",
+      label: "Nimero ya telefoni"
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answers = Array(questions.length).fill("");
+  let recognition = null;
+
+  const robot = document.getElementById("robot");
+  const robotStatus = document.getElementById("robotStatus");
+  const welcomeScreen = document.getElementById("welcomeScreen");
+  const questionScreen = document.getElementById("questionScreen");
+  const reviewScreen = document.getElementById("reviewScreen");
+
+  const questionText = document.getElementById("questionText");
+  const questionNumber = document.getElementById("questionNumber");
+  const answerInput = document.getElementById("answerInput");
+  const voiceStatus = document.getElementById("voiceStatus");
+
+  const confirmation = document.getElementById("confirmation");
+  const confirmedAnswer = document.getElementById("confirmedAnswer");
+  const questionActions = document.getElementById("questionActions");
+
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
+  const progressNumber = document.getElementById("progressNumber");
+
+  // Find a real Kinyarwanda voice if the browser has one.
+  function getKinyarwandaVoice() {
+    if (!("speechSynthesis" in window)) return null;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    return voices.find(voice =>
+      voice.lang.toLowerCase().startsWith("rw")
+    ) || null;
+  }
+
+  function speakKinyarwanda(text) {
+    if (!("speechSynthesis" in window)) {
+      voiceStatus.textContent =
+        "Iyi browser ntishyigikira gusoma amagambo mu ijwi.";
+      return;
+    }
+
+    const voice = getKinyarwandaVoice();
+
+    if (!voice) {
+      voiceStatus.textContent =
+        "Nta jwi ry'Ikinyarwanda riboneka kuri iyi browser. Ushobora gukomeza wandika igisubizo.";
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.voice = voice;
+    speech.lang = voice.lang;
+    speech.rate = 0.88;
+
+    robotStatus.textContent = "Ndimo kuvuga...";
+    robot.classList.remove("listening", "thinking");
+
+    speech.onend = () => {
+      robotStatus.textContent = "Ntegereje igisubizo cyawe.";
+    };
+
+    speech.onerror = () => {
+      robotStatus.textContent = "Ntegereje igisubizo cyawe.";
+    };
+
+    window.speechSynthesis.speak(speech);
+  }
+
+  function updateProgress() {
+    const completed = currentQuestion;
+    const total = questions.length;
+
+    progressFill.style.width = `${(completed / total) * 100}%`;
+    progressNumber.textContent = `${completed} / ${total}`;
+    progressText.textContent =
+      completed === 0 ? "Tugiye gutangira" : "Turimo kuganira";
+  }
+
+  function showQuestion() {
+    const item = questions[currentQuestion];
+
+    questionNumber.textContent =
+      `IKIBAZO CYA ${currentQuestion + 1} / ${questions.length}`;
+
+    questionText.textContent = item.question;
+    answerInput.value = answers[currentQuestion];
+
+    confirmation.style.display = "none";
+    questionActions.classList.remove("hidden");
+
+    document.getElementById("backButton").disabled =
+      currentQuestion === 0;
+
+    updateProgress();
+
+    robot.classList.add("thinking");
+    robotStatus.textContent = "Ndimo gutegura ikindi kibazo...";
+
+    setTimeout(() => {
+      robot.classList.remove("thinking");
+      robotStatus.textContent = "Ndakumva. Subiza ikibazo.";
+      speakKinyarwanda(item.question);
+    }, 500);
+  }
+
+  document.getElementById("startButton").addEventListener("click", () => {
+    welcomeScreen.classList.add("hidden");
+    questionScreen.classList.remove("hidden");
+
+    showQuestion();
+  });
+
+  document.getElementById("speakButton").addEventListener("click", () => {
+    speakKinyarwanda(questions[currentQuestion].question);
+  });
+
+  // Experimental browser speech recognition.
+  // Actual Kinyarwanda recognition depends on browser/service support.
+  document.getElementById("micButton").addEventListener("click", () => {
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      voiceStatus.textContent =
+        "Ijwi ntirishyigikiwe na browser yawe. Andika igisubizo mu mwanya uri hejuru.";
+      return;
+    }
+
+    if (recognition) {
+      recognition.stop();
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "rw-RW";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    robot.classList.add("listening");
+    robotStatus.textContent = "Ndakumva...";
+    voiceStatus.textContent =
+      "Vuga igisubizo cyawe mu Kinyarwanda. Niba bidakunze, ushobora kukandika.";
+
+    document.getElementById("micButton").classList.add("recording");
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      answerInput.value = transcript;
+      voiceStatus.textContent =
+        "Icyo numvise cyanditswe. Reba niba ari cyo wavuze.";
+    };
+
+    recognition.onerror = (event) => {
+      voiceStatus.textContent =
+        "Kumva ijwi ntibyakunze (" + event.error +
+        "). Ongera ugerageze cyangwa wandike igisubizo.";
+    };
+
+    recognition.onend = () => {
+      robot.classList.remove("listening");
+      robotStatus.textContent = "Ntegereje igisubizo cyawe.";
+      document.getElementById("micButton").classList.remove("recording");
+    };
+
+    try {
+      recognition.start();
+    } catch (error) {
+      voiceStatus.textContent =
+        "Ntibyashobotse gutangira kumva ijwi. Ongera ugerageze.";
+      robot.classList.remove("listening");
+    }
+  });
+
+  // First stage: show the answer for confirmation.
+  document.getElementById("nextButton").addEventListener("click", () => {
+    const answer = answerInput.value.trim();
+
+    if (!answer) {
+      voiceStatus.textContent =
+        "Banza utange igisubizo kugira ngo dukomeze.";
+      answerInput.focus();
+      return;
+    }
+
+    answers[currentQuestion] = answer;
+    confirmedAnswer.textContent = answer;
+
+    confirmation.style.display = "block";
+    questionActions.classList.add("hidden");
+
+    robotStatus.textContent = "Reka ndebe niba nasobanukiwe neza.";
+    robot.classList.add("thinking");
+  });
+
+  // Go back and correct the answer.
+  document.getElementById("editButton").addEventListener("click", () => {
+    confirmation.style.display = "none";
+    questionActions.classList.remove("hidden");
+    answerInput.focus();
+
+    robot.classList.remove("thinking");
+    robotStatus.textContent = "Ushobora gukosora igisubizo.";
+  });
+
+  // Second stage: confirm, then move to the next question.
+  document.getElementById("confirmButton").addEventListener("click", () => {
+    answers[currentQuestion] = answerInput.value.trim();
+
+    currentQuestion++;
+
+    confirmation.style.display = "none";
+    robot.classList.remove("thinking");
+
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      showReview();
+    }
+  });
+
+  document.getElementById("backButton").addEventListener("click", () => {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      showQuestion();
+    }
+  });
+
+  function showReview() {
+    questionScreen.classList.add("hidden");
+    reviewScreen.classList.remove("hidden");
+
+    progressFill.style.width = "100%";
+    progressText.textContent = "Ibibazo byose byarangiye";
+    progressNumber.textContent = `${questions.length} / ${questions.length}`;
+
+    robotStatus.textContent = "Urakoze gukoresha HurZa!";
+
+    const reviewList = document.getElementById("reviewList");
+    reviewList.innerHTML = "";
+
+    questions.forEach((question, index) => {
+      const item = document.createElement("div");
+      item.className = "review-item";
+
+      const label = document.createElement("small");
+      label.textContent = question.label;
+
+      const answer = document.createElement("p");
+      answer.textContent = answers[index];
+
+      item.appendChild(label);
+      item.appendChild(answer);
+      reviewList.appendChild(item);
+    });
+
+    speakKinyarwanda(
+      "Murakoze cyane. Ibibazo byose birarangiye. Reba amakuru watanze."
+    );
+  }
+
+  document.getElementById("restartButton").addEventListener("click", () => {
+    currentQuestion = 0;
+    answers = Array(questions.length).fill("");
+
+    reviewScreen.classList.add("hidden");
+    welcomeScreen.classList.remove("hidden");
+
+    progressFill.style.width = "0%";
+    progressText.textContent = "Tugiye gutangira";
+    progressNumber.textContent = `0 / ${questions.length}`;
+
+    document.getElementById("finishStatus").textContent = "";
+    robotStatus.textContent = "Ndi hano kugira ngo ngufashe.";
+  });
+
+  document.getElementById("finishButton").addEventListener("click", () => {
+    document.getElementById("finishStatus").textContent =
+      "Amakuru yawe yagenzuwe muri iyi prototype gusa. Ntabwo arashyirwa kuri database. Tuzahuza HurZa na database mbere yo kwakira ubusabe nyabwo.";
+
+    robotStatus.textContent = "Urakoze!";
+
+    speakKinyarwanda(
+      "Murakoze gukoresha HurZa. Twishimiye kugufasha."
+    );
+  });
+
+  // Load voices when the browser makes them available.
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      getKinyarwandaVoice();
+    };
+  }
+</script>
+
+</body>
+</html>
